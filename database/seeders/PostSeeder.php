@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Post;
+use App\Models\Category;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -26,10 +27,13 @@ class PostSeeder extends Seeder
             $attributes['user_id'] = $author?->id;
             $attributes['author_name'] = $author?->name ?? $attributes['author_name'];
 
-            Post::updateOrCreate(
+            $post = Post::updateOrCreate(
                 ['slug' => $attributes['slug']],
                 $attributes
             );
+
+            $categoryId = Category::query()->inRandomOrder()->value('id');
+            $post->categories()->sync($categoryId ? [$categoryId] : []);
         }
     }
 }

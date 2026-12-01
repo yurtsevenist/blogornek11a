@@ -10,16 +10,21 @@
                 <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu">
                     <li class="nav-header">İÇERİK YÖNETİMİ</li>
                     <li class="nav-item">
-                        <a href="{{ route('admin.dashboard') }}" class="nav-link active">
+                        <a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                             <i class="nav-icon bi bi-speedometer2"></i><p>Dashboard</p>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="#" class="nav-link"><i class="nav-icon bi bi-journals"></i><p>Yazılar <span class="nav-badge badge text-bg-primary me-3">20</span></p></a>
+                        <a href="{{ route('admin.posts.index') }}" class="nav-link {{ request()->routeIs('admin.posts.index', 'admin.posts.edit') ? 'active' : '' }}"><i class="nav-icon bi bi-journals"></i><p>Yazılar</p></a>
                     </li>
                     <li class="nav-item">
-                        <a href="#" class="nav-link"><i class="nav-icon bi bi-plus-square"></i><p>Yeni yazı</p></a>
+                        <a href="{{ route('admin.posts.create') }}" class="nav-link {{ request()->routeIs('admin.posts.create') ? 'active' : '' }}"><i class="nav-icon bi bi-plus-square"></i><p>Yeni yazı</p></a>
                     </li>
+                    @if(auth()->user()->role === 'admin')
+                    <li class="nav-item">
+                        <a href="{{ route('admin.logs.index') }}" class="nav-link {{ request()->routeIs('admin.logs.*') ? 'active' : '' }}"><i class="nav-icon bi bi-exclamation-triangle"></i><p>Hata kayıtları</p></a>
+                    </li>
+                    @endif
                     <li class="nav-item">
                         <a href="#" class="nav-link"><i class="nav-icon bi bi-tags"></i><p>Kategoriler</p></a>
                     </li>

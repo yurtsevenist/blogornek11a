@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Post extends Model
 {
@@ -14,7 +16,6 @@ class Post extends Model
         'user_id', // Yazıyı oluşturan kullanıcının ID değeri.
         'title', // Yazının görünen başlığı.
         'slug', // Yazının URL adresinde kullanılan benzersiz adı.
-        'category', // Yazının kategorisi.
         'author_name', // Kullanıcı ilişkisi olmayan yazarın görünen adı.
         'excerpt', // Yazı listelerinde gösterilen kısa özet.
         'body', // Yazının tam metni.
@@ -44,5 +45,15 @@ class Post extends Model
     {
         // Yazının bağlı olduğu kullanıcıyı getirir.
         return $this->belongsTo(User::class);
+    }
+
+    public function categories(): BelongsToMany
+    {
+        return $this->belongsToMany(Category::class)->withTimestamps();
+    }
+
+    public function images(): HasMany
+    {
+        return $this->hasMany(PostImage::class);
     }
 }

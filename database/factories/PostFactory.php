@@ -13,17 +13,22 @@ class PostFactory extends Factory
 {
     protected $model = Post::class;
 
+    public function configure()
+    {
+        return $this->afterCreating(function (Post $post) {
+            $categoryId = \App\Models\Category::query()->inRandomOrder()->value('id');
+            if ($categoryId) {
+                $post->categories()->sync([$categoryId]);
+            }
+        });
+    }
+
     public function definition()
     {
         $topic = $this->faker->randomElement([
             'günlük alışkanlıklar', 'yaratıcılık', 'iyi yaşam', 'kitaplar',
             'şehir hayatı', 'kişisel gelişim', 'doğa', 'öğrenme',
             'zaman yönetimi', 'dijital denge', 'sade yaşam', 'ilişkiler',
-        ]);
-
-        $category = $this->faker->randomElement([
-            'İyi Yaşam', 'Kişisel Gelişim', 'Yaratıcılık', 'Kitaplar',
-            'Şehir Yaşamı', 'Doğa', 'Öğrenme', 'Günlük Yaşam',
         ]);
 
         $title = $this->faker->randomElement([
@@ -70,7 +75,6 @@ class PostFactory extends Factory
             'user_id' => null,
             'title' => Str::ucfirst($title),
             'slug' => Str::slug($title) . '-' . Str::lower(Str::random(6)),
-            'category' => $category,
             'author_name' => $this->faker->name(),
             'excerpt' => $excerpt,
             'body' => implode("\n\n", $paragraphs),

@@ -8,8 +8,8 @@
         @else
             <span class="art-scribble">~</span><span class="art-flower">✿</span>
         @endif
-        <span class="art-note">{{ $post->category }}</span>
-        <span class="post-card__category">{{ mb_strtoupper($post->category ?? 'Genel', 'UTF-8') }}</span>
+        <span class="art-note">{{ $post->categories->pluck('name')->join(' · ') }}</span>
+        <span class="post-card__category">{{ mb_strtoupper($post->categories->pluck('name')->join(', ') ?: 'Genel', 'UTF-8') }}</span>
     </a>
     <div class="post-card__body">
         <div class="post-meta"><span>{{ optional($post->published_at)->format('d.m.Y') ?? 'Tarih belirtilmedi' }}</span><span class="meta-dot"></span><span>{{ $post->read_time ?? 1 }} dk okuma</span></div>
